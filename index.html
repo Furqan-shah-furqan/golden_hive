@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Golden Hive — a clean Apple-style honey storefront with local catalog storage." />
+  <meta name="theme-color" content="#f5ede1" />
+  <title>Golden Hive — Pure Honey Store</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="app-sidebar" id="appSidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-brand">
+        <img src="assets/icons/logo.svg" alt="Golden Hive" />
+        <div>
+          <strong>Golden Hive</strong>
+          <span>Pure honey store</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="nav-link active" data-route="home">
+          <svg viewBox="0 0 24 24"><path d="m4 10 8-6 8 6v9H4Z"></path><path d="M9 19v-6h6v6"></path></svg>
+          <span>Shop</span>
+        </button>
+        <button class="nav-link" data-route="favorites">
+          <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.7 0L12 5.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7l1 1L12 21l7.8-7.7 1-1a5.4 5.4 0 0 0 0-7.7Z"></path></svg>
+          <span>Favorites</span>
+          <b id="favoriteCount">0</b>
+        </button>
+        <button class="nav-link" data-route="admin">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4Z"></path><path d="M8 9h8M8 13h5"></path></svg>
+          <span>Admin</span>
+        </button>
+        <button class="nav-link" type="button" data-open-orders>
+          <svg viewBox="0 0 24 24"><path d="M6 4h12v16H6Z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg>
+          <span>Orders</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-promo">
+        <span>Seasonal pick</span>
+        <strong>Sidr Honey</strong>
+        <img src="assets/products/sidr-honey.png" alt="Sidr honey" />
+        <button data-open-product="golden-hive-sidr">View jar</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <div class="app-content" id="appContent">
+      <header class="utility-header">
+        <div class="utility-left">
+          <button class="icon-button sidebar-toggle" id="menuButton" aria-label="Open or close sidebar" aria-expanded="true">
+            <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"></path></svg>
+          </button>
+          <div class="page-title">
+            <span>Golden Hive</span>
+            <strong id="currentPageTitle">Honey collection</strong>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="searchButton" aria-label="Search honey">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4-4"></path></svg>
+          </button>
+          <button class="cart-button" id="cartButton" aria-label="Open shopping cart">
+            <svg viewBox="0 0 24 24"><path d="M4 5h2l2 10h9l2-7H7"></path><circle cx="10" cy="19" r="1.2"></circle><circle cx="17" cy="19" r="1.2"></circle></svg>
+            <span>Cart</span>
+            <b id="cartCount">0</b>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-panel" id="searchPanel" hidden>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="globalSearch" type="search" placeholder="Search honey by name, category, or flavor" autocomplete="off" />
+        <button id="closeSearch" aria-label="Close search">×</button>
+      </div>
+
+      <main>
+        <section class="route active" id="route-home" data-route-panel="home">
+          <section class="hero-shell">
+            <div class="hero-copy">
+              <span class="eyebrow">RAW · NATURAL · UNFILTERED</span>
+              <h1>Honey, refined<br /><em>with restraint.</em></h1>
+              <p>A classic honey collection presented in a calm, compact interface. Browse every jar, open details, choose quantity, save favorites, or buy directly.</p>
+              <div class="hero-actions">
+                <button class="primary-button" id="shopNowButton">Explore all honey</button>
+                <button class="secondary-button" data-open-product="golden-hive-sidr">View Sidr Honey</button>
+              </div>
+              <div class="hero-metrics">
+                <div><strong id="heroProductCount">9</strong><span>honey products</span></div>
+                <div><strong>100%</strong><span>local storage</span></div>
+                <div><strong>Simple</strong><span>buying flow</span></div>
+              </div>
+            </div>
+
+            <div class="hero-carousel" id="heroCarousel" aria-label="Featured honey showcase">
+              <div class="hero-slides" id="heroSlides">
+                <article class="hero-slide active" data-hero-index="0">
+                  <div class="hero-image-stage classic-stage">
+                    <img src="assets/products/classic-lineup.png" alt="Golden Hive classic honey collection" />
+                  </div>
+                  <div class="hero-caption"><span>Classic collection</span><strong>Four formats. One calm identity.</strong></div>
+                </article>
+                <article class="hero-slide" data-hero-index="1">
+                  <div class="hero-image-stage sidr-stage">
+                    <img src="assets/products/sidr-honey.png" alt="Golden Hive Sidr Honey" />
+                  </div>
+                  <div class="hero-caption"><span>Signature jar</span><strong>Sidr Honey · 500g</strong></div>
+                </article>
+                <article class="hero-slide" data-hero-index="2">
+                  <div class="hero-image-stage gift-stage">
+                    <img src="assets/products/gift-box.png" alt="Golden Hive tasting gift box" />
+                  </div>
+                  <div class="hero-caption"><span>Gift edition</span><strong>A quiet premium presentation.</strong></div>
+                </article>
+              </div>
+              <div class="hero-dots" id="heroDots">
+                <button class="active" data-hero-dot="0" aria-label="Show first hero slide"></button>
+                <button data-hero-dot="1" aria-label="Show second hero slide"></button>
+                <button data-hero-dot="2" aria-label="Show third hero slide"></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="compact-benefits">
+            <article><span>01</span><div><strong>Pure collection</strong><small>Clean ingredient-first presentation</small></div></article>
+            <article><span>02</span><div><strong>Saved locally</strong><small>Cart, favorites, products, and orders</small></div></article>
+            <article><span>03</span><div><strong>Admin ready</strong><small>Add, edit, and remove products</small></div></article>
+          </section>
+
+          <section class="catalog-section" id="catalogSection">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">THE COLLECTION</span>
+                <h2>All honeys, directly.</h2>
+                <p>Compact product tiles with no oversized content. Tap anywhere on a honey item to open its dedicated detail view.</p>
+              </div>
+              <div class="result-summary"><strong id="homeProductCount">0</strong><span>items</span></div>
+            </div>
+
+            <div class="catalog-toolbar">
+              <div class="filter-pills" id="categoryFilters"></div>
+              <select id="sortProducts" aria-label="Sort products">
+                <option value="featured">Featured first</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+
+            <div class="product-grid" id="homeProductGrid"></div>
+          </section>
+        </section>
+
+        <section class="route" id="route-favorites" data-route-panel="favorites">
+          <section class="page-heading">
+            <div>
+              <span class="eyebrow">SAVED PRODUCTS</span>
+              <h1>Your favorites.</h1>
+              <p>Every saved honey is kept locally in this browser.</p>
+            </div>
+            <button class="secondary-button" data-route="home">Continue shopping</button>
+          </section>
+          <div class="product-grid" id="favoriteProductGrid"></div>
+        </section>
+
+        <section class="route" id="route-admin" data-route-panel="admin">
+          <section class="admin-header">
+            <div>
+              <span class="eyebrow">LOCAL CATALOG ADMIN</span>
+              <h1>Manage the collection.</h1>
+              <p>Add a new honey with an uploaded image, edit existing products, update stock, or remove an item. Product images are persisted in IndexedDB.</p>
+            </div>
+            <div class="admin-header-actions">
+              <button class="secondary-button" id="resetCatalogButton">Reset catalog</button>
+              <button class="primary-button" id="addProductButton">Add product</button>
+            </div>
+          </section>
+
+          <section class="admin-stats" id="adminStats"></section>
+
+          <section class="admin-table-shell">
+            <div class="admin-table-heading">
+              <div><h2>Products</h2><p>Simple catalog controls with no extra navigation.</p></div>
+              <div class="admin-search"><input id="adminSearch" type="search" placeholder="Search admin products" /></div>
+            </div>
+            <div class="admin-product-list" id="adminProductList"></div>
+          </section>
+        </section>
+
+        <section class="route" id="route-detail" data-route-panel="detail">
+          <button class="back-button" id="backToProducts">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+            Back to collection
+          </button>
+          <div id="productDetail"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="eyebrow">YOUR CART</span><h2>Honey selected.</h2></div>
+      <button id="closeCart" aria-label="Close cart">×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer" id="cartFooter"></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <dialog class="modal" id="productFormModal">
+    <form class="modal-shell product-form-shell" id="productForm">
+      <button type="button" class="modal-close" id="closeProductForm" aria-label="Close">×</button>
+      <div class="modal-heading">
+        <span class="eyebrow">ADMIN EDITOR</span>
+        <h2 id="productFormTitle">Add new product</h2>
+        <p>Choose an image and enter the honey details.</p>
+      </div>
+
+      <div class="product-form-layout">
+        <div class="image-upload-panel">
+          <label class="image-drop" for="productImageInput">
+            <input id="productImageInput" type="file" accept="image/*" hidden />
+            <img id="productImagePreview" src="assets/products/sidr-honey.png" alt="Product preview" />
+            <span>Choose product image</span>
+            <small>PNG, JPG, JPEG, or WEBP</small>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>Product name<input id="productNameInput" name="name" required maxlength="80" /></label>
+          <label>Category<select id="productCategoryInput" name="category" required>
+            <option value="Sidr Honey">Sidr Honey</option>
+            <option value="Raw Honey">Raw Honey</option>
+            <option value="Acacia Honey">Acacia Honey</option>
+            <option value="Wildflower Honey">Wildflower Honey</option>
+            <option value="Honeycomb">Honeycomb</option>
+            <option value="Infused Honey">Infused Honey</option>
+            <option value="Gift Set">Gift Set</option>
+          </select></label>
+          <label>Price ($)<input id="productPriceInput" name="price" type="number" min="0.01" step="0.01" required /></label>
+          <label>Stock<input id="productStockInput" name="stock" type="number" min="0" step="1" required /></label>
+          <label>Size / weight<input id="productSizeInput" name="size" placeholder="340g" required maxlength="30" /></label>
+          <label>Flavor profile<input id="productFlavorInput" name="flavor" placeholder="Warm and floral" required maxlength="50" /></label>
+          <label class="full">Short description<input id="productShortInput" name="short" required maxlength="120" /></label>
+          <label class="full">Full description<textarea id="productDescriptionInput" name="description" rows="5" required maxlength="800"></textarea></label>
+          <label class="checkbox-label full"><input id="productFeaturedInput" name="featured" type="checkbox" /><span>Feature this product</span></label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="secondary-button" id="cancelProductForm">Cancel</button>
+        <button type="submit" class="primary-button">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="checkoutModal">
+    <form class="modal-shell checkout-shell" id="checkoutForm">
+      <button type="button" class="modal-close" id="closeCheckout" aria-label="Close">×</button>
+      <div class="checkout-layout">
+        <div>
+          <span class="eyebrow">CHECKOUT</span>
+          <h2>Complete your order.</h2>
+          <div class="form-grid checkout-fields">
+            <label>Full name<input name="name" required autocomplete="name" /></label>
+            <label>Phone<input name="phone" required autocomplete="tel" /></label>
+            <label class="full">Email<input name="email" type="email" required autocomplete="email" /></label>
+            <label class="full">Address<input name="address" required autocomplete="street-address" /></label>
+            <label>City<input name="city" required autocomplete="address-level2" /></label>
+            <label>Postal code<input name="postal" autocomplete="postal-code" /></label>
+            <label class="full">Payment method<select name="payment"><option>Cash on delivery</option><option>Bank transfer</option><option>Card demo</option></select></label>
+          </div>
+        </div>
+        <aside class="checkout-summary" id="checkoutSummary"></aside>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal small-modal" id="ordersModal">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="closeOrders" aria-label="Close">×</button>
+      <span class="eyebrow">RECENT ORDERS</span>
+      <h2>Order history</h2>
+      <div id="orderHistory"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
